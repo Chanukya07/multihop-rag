@@ -39,8 +39,8 @@ export default function Page() {
         <section className="intro">
           <h1>Some questions need two pages.</h1>
           <p className="lede">
-            &ldquo;What job did the actress who played Corliss Archer hold?&rdquo; One page names the actress. A second page says what
-            she did later. This agent searches{" "}
+            &ldquo;Who coached The Human Highlight Film in 1990&ndash;91?&rdquo; One page says the nickname belongs to Dominique
+            Wilkins. A second page says who coached his team that season. This agent searches{" "}
             {paragraphs ? `${paragraphs.toLocaleString("en-US")} Wikipedia paragraphs` : "a pool of Wikipedia paragraphs"}, reads what it
             finds, and goes back for the page it still needs.
           </p>
