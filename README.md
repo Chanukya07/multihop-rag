@@ -29,7 +29,13 @@ _Running. Groq's free plan allows a limited number of requests a day, so the eva
 ### One search with the raw question
 
 <!-- RETRIEVAL:START -->
-_Not run yet._
+| Search | Both pages in top 2 | Both in top 5 | Both in top 10 | Gold recall@5 | MRR |
+|---|---|---|---|---|---|
+| Keyword (BM25) | 25% | 53% | 81% | 76% | 0.87 |
+| Embeddings (bge-small) | 54% | 78% | 87% | 89% | 0.94 |
+| Hybrid (RRF) | 46% | 75% | 88% | 88% | 0.94 |
+
+100 test questions, 4,920 paragraphs. Hybrid, both pages in top 5, by type: comparison questions 100% (n=30), bridge questions 64% (n=70).
 <!-- RETRIEVAL:END -->
 
 This is the search-only baseline. It needs no model calls, and it shows why one search is not enough: the second page of a bridge question usually shares few words with the question.
