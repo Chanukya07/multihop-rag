@@ -1,0 +1,36 @@
+{
+  "name": "multihop-rag",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-hop question answering over HotpotQA: one search vs split question vs agent, with measured results.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "data": "python3 scripts/prepare_data.py",
+    "index": "tsx scripts/build-index.ts",
+    "eval:retrieval": "tsx scripts/eval-retrieval.ts",
+    "eval:answers": "tsx scripts/eval-answers.ts",
+    "readme": "tsx scripts/update-readme.ts",
+    "test": "tsx --test lib/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@huggingface/transformers": "4.3.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

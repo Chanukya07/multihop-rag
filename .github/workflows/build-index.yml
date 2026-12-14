@@ -1,0 +1,60 @@
+name: Build index and search eval
+
+# Downloads HotpotQA, builds the paragraph pool and embeddings, runs the
+# search-only eval (no model calls) and commits the results.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/prepare_data.py
+      - scripts/build-index.ts
+      - scripts/eval-retrieval.ts
+      - lib/embed.ts
+      - lib/bm25.ts
+      - lib/corpus.ts
+      - .github/workflows/build-index.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Cache embedding model
+        uses: actions/cache@v4
+        with:
+          path: node_modules/@huggingface/transformers/.cache
+          key: bge-small-en-v1.5-q8
+      - name: Prepare HotpotQA sample
+        run: pip install pyarrow && python scripts/prepare_data.py
+      - name: Embed paragraphs
+        run: npm run index
+      - name: Search-only eval
+        run: npm run eval:retrieval
+      - name: Update README
+        run: npm run readme
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data results/retrieval.json README.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Build index and run search eval"
+          git pull --rebase origin main
+          git push origin HEAD:main
