@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   // transformers.js loads onnxruntime-node at runtime; keep it out of the bundle.
   serverExternalPackages: ["@huggingface/transformers", "onnxruntime-node"],
   outputFileTracingIncludes: {
-    "/api/ask": ["./data/corpus.json", "./data/embeddings.bin", "./data/questions.json"],
+    "/api/ask": ["./data/corpus.json", "./data/embeddings.bin"],
+    "/api/search": ["./data/corpus.json", "./data/embeddings.bin"],
     "/": ["./data/*.json", "./results/**/*"],
   },
   // Only the Linux x64 CPU build of onnxruntime is needed on Vercel.

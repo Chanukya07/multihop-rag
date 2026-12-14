@@ -34,7 +34,7 @@ export async function embedQuery(q: string): Promise<Float32Array> {
 }
 
 export function passageText(title: string, sentences: string[]): string {
-  return `${title}. ${sentences.join(" ").trim()}`;
+  return `${title}. ${sentences.join(" ").replace(/\s+/g, " ").trim()}`;
 }
 
 // Deterministic hashed bag-of-words vectors, for offline tests only.
